@@ -8,3 +8,7 @@ Thumbs.db
 .env
 .env.*
 RELEASE_NOTES_*.md
+
+# 全局协作规则：临时文件与对话归档不入库
+/temp/
+/AI对话/

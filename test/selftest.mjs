@@ -246,6 +246,60 @@ await testAsync("shim：上游没给 [DONE] 时补一个", async () => {
   shim.close();
 });
 
+// ── 回归：Uint8Array 流块（GitHub issue #1）────────────────────────────
+// undici 的 response.body reader 产出 Uint8Array，不是 Buffer。旧代码
+// `Buffer.isBuffer(chunk) ? ... : String(chunk)` 在这条路径上把每个字节
+// 转成逗号分隔的十进制数字串（"100,97,116,..."），pi-ai 解析不到任何
+// data 帧，最终报 "Stream ended without finish_reason"。
+// 上面的用例只 yield 字符串，所以一直没覆盖这个真实形态。
+await testAsync("shim：Uint8Array 流块按 UTF-8 解码，不退化成字节数字串", async () => {
+  const encoder = new TextEncoder();
+  const shim = createShim({
+    dispatch: async () => ({
+      status: 200,
+      headers: {},
+      stream: (async function* () {
+        yield encoder.encode('data: {"choices":[{"delta":{"content":"你好"}}]}\n\n');
+        yield encoder.encode('data: [DONE]\n\n');
+      })(),
+    }),
+  });
+  await shim.ready;
+  const response = await fetch(`${shim.baseUrl()}/v1/chat/completions`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${shim.token()}` },
+    body: JSON.stringify({ model: "m", messages: [] }),
+  });
+  const text = await response.text();
+  assert.match(text, /^data: \{/, "必须以真正的 SSE 帧开头");
+  assert.match(text, /"content":"你好"/, "UTF-8 中文不能被拆坏");
+  assert.match(text, /data: \[DONE\]/, "必须识别到上游的 [DONE]");
+  assert.doesNotMatch(text, /^\d+,\d+,\d+/, "不能是 String(Uint8Array) 的字节数字串");
+  shim.close();
+});
+
+// 同一修复必须保持 Buffer 与字符串两种既有形态不变，避免修一个坏两个。
+await testAsync("shim：Buffer 流块仍按 UTF-8 解码", async () => {
+  const shim = createShim({
+    dispatch: async () => ({
+      status: 200,
+      headers: {},
+      stream: (async function* () {
+        yield Buffer.from('data: {"choices":[{"delta":{"content":"ok"}}]}\n\n', "utf8");
+        yield Buffer.from("data: [DONE]\n\n", "utf8");
+      })(),
+    }),
+  });
+  await shim.ready;
+  const response = await fetch(`${shim.baseUrl()}/v1/chat/completions`, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${shim.token()}` },
+    body: JSON.stringify({ model: "m", messages: [] }),
+  });
+  assert.match(await response.text(), /"content":"ok"/);
+  shim.close();
+});
+
 // ── CodeArts 模型目录：直读上游 ───────────────────────────────────────
 // 这组断言的目的是**防止回退**。2026-10-23 实测：`/v1/model/builtin` 返回
 // 9 个真实模型（含 GLM-5.2、kimi-k3、glm-5.2-sft-harmony），而旧版写死的
