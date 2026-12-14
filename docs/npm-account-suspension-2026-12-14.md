@@ -39,9 +39,28 @@ npm 与 GitHub 同属一家且支持关联登录，风控可能存在联动。
    重启 DSH 即生效，不依赖 npm。
 2. **npm 之外的完整分发**：`dsh-huaweicloud-connect-0.9.0.tgz`（75.3 KB / 16 文件）已作为
    附件上传到 GitHub Release `v0.9.0`。
-3. **工单**：`https://www.npmjs.com/support` 表单，正文同时保存在
-   `temp/npm-ticket-draft.txt`（任务结束清理）。正文主动交代了 GitHub API 重建提交一事，
-   以便加快审查。
+3. **工单（已提交）**：见下节。
+
+## 工单（已提交，2026-12-14 21:04 CST）
+
+经 `https://www.npmjs.com/support` 表单提交成功，页面回执：
+*"Thanks! Your support request has been sent. Our team will get back to you by email as soon as possible."*
+
+| 表单字段 | 填写内容 |
+|---|---|
+| How can we help? | **My package publish is blocked or delayed**（5 个选项中唯一对应本场景的一项） |
+| Name | `alanine`（登录态自动带出） |
+| Email | `kongshuo2006@163.com`（登录态自动带出，即账号注册邮箱，回复会发到这里） |
+| Subject | `Publishing blocked: account "alanine" (package: dsh-huaweicloud-connect)` |
+| Package | `dsh-huaweicloud-connect` |
+| Version | `0.9.0` |
+| Reference ID | 留空（未收到相关邮件，无 ID） |
+| Package SHA-512 | `sha512-aL2ZMG0dVXOEVL4gdOilhI6oABdHpSat4fF8HrD5kV5MONhCih2e8x7VxS4dObdQrD8wG8V+rG1wdI/VAT6zrA==` |
+
+表单提示 "include the reference ID and SHA-512 from that email so we can locate it faster"，
+SHA-512 已填（与 `npm pack` 输出一致），Reference ID 因未收到邮件而留空。
+
+正文主动交代了 GitHub API 重建提交一事，便于对方快速定位触发点。
 
 ## 恢复后的操作
 
