@@ -2,7 +2,7 @@
   "name": "dsh-huaweicloud-connect",
   "displayName": "DSH HuaweiCloud Connect",
   "description": "将华为云 CodeArts 与 OfficeAce 桌面应用已登录的模型接入 DeepSeek Harness — 复用本地登录态，零额外配置。",
-  "version": "0.8.5",
+  "version": "0.9.0",
   "author": "Alanine-孔硕",
   "keywords": [
     "dsh-plugin",
@@ -15,7 +15,7 @@
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
   },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -62,10 +62,10 @@
     "@earendil-works/pi-ai": "1.3.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.5",
-    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.1-rc.2 <0.3.0-0",
+    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
     "@deepseek-ai/schemastery": "^3.18.5"
   },
   "scripts": {
